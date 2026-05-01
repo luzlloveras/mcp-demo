@@ -1,4 +1,4 @@
-namespace meli.demo;
+namespace products.demo;
 
 entity Categories {
   key ID          : UUID;

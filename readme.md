@@ -1,22 +1,34 @@
-# Getting Started
+# MCP Demo — CAP Product Backend
 
-Welcome to your new CAP project.
+A SAP Cloud Application Programming Model (CAP) backend that fetches product data from external APIs via MCP and persists it locally, exposing standard OData v4 endpoints.
 
-It contains these folders and files, following our recommended project layout:
+## What it does
 
-File or Folder | Purpose
----------|----------
-`app/` | content for UI frontends goes here
-`db/` | your domain models and data go here
-`srv/` | your service models and code go here
-`readme.md` | this getting started guide
+- Connects to the **food-mcp server** to fetch product data (ingredients, nutrition, categories) from external food APIs
+- Stores the fetched data in a local SQLite database via CAP's built-in persistence layer
+- Exposes an **OData v4 service** (`CatalogService`) with three entity sets:
+  - `Products` — product catalog with title, description, price, stock, and category association
+  - `Orders` — orders linked to products with quantity, total price, and status
+  - `Categories` — product category definitions
 
-## Next Steps
+## Project structure
 
-- Open a new terminal and run `cds watch`
-- (in VS Code simply choose _**Terminal** > Run Task > cds watch_)
-- Start with your domain model, in a CDS file in `db/`
+| Path | Purpose |
+|------|---------|
+| `db/schema.cds` | Domain model (Products, Orders, Categories) under `products.demo` namespace |
+| `srv/catalog-service.cds` | OData service definition exposing the domain entities |
+| `srv/catalog-service.js` | Service handler — integrates with food-mcp to save fetched products |
+| `.claude/settings.local.json` | MCP server configuration (food-mcp) |
 
-## Learn More
+## Running locally
 
-Learn more at <https://cap.cloud.sap>.
+```bash
+npm install
+cds watch
+```
+
+The OData service is available at `http://localhost:4004/odata/v4/catalog`.
+
+## MCP integration
+
+The project uses the **food-mcp** server (configured in `.claude/settings.local.json`) as an MCP tool source. Claude can invoke the `save_product_to_cap` tool to fetch product data from the food API and persist it directly into the CAP backend.

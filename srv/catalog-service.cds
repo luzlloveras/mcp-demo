@@ -1,4 +1,4 @@
-using meli.demo as db from '../db/schema';
+using products.demo as db from '../db/schema';
 
 service CatalogService {
   entity Categories as projection on db.Categories;
